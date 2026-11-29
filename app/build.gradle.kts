@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.time.LocalDate
 
 plugins {
     id("com.android.application")
@@ -30,7 +31,7 @@ android {
         targetSdk = 35
         versionCode = buildNo.coerceAtLeast(1)
         versionName = appVersion
-        buildConfigField("String", "BUILD_DATE", "\"${java.time.LocalDate.now()}\"")
+        buildConfigField("String", "BUILD_DATE", "\"${LocalDate.now()}\"")
     }
 
     signingConfigs {
