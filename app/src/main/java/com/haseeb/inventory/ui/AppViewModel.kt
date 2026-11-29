@@ -140,7 +140,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun refreshCatalog() = work("Loading products") {
         if (cfg.pickingTypeId == 0) return@work   // settings first
-        catalog = io { loadCatalog(force = true) }
+        this@AppViewModel.catalog = io { loadCatalog(force = true) }
     }
 
     // ---------------------------------------------------- outlet: request
@@ -182,7 +182,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Request page opens the shop's pending (Draft / Sent) request if there is one. */
     fun openRequestPage(after: (() -> Unit)? = null) = work("Opening request") {
         if (myOutlet == 0) throw AppError("Choose this phone's shop in Menu > Settings.")
-        if (catalog.isEmpty()) catalog = io { loadCatalog() }
+        if (this@AppViewModel.catalog.isEmpty()) this@AppViewModel.catalog = io { loadCatalog() }
         val pend = io { pendingRequest(myOutlet) }
         if (pend != null) loadInto(pend) else if (editing != null || reqItems.isEmpty()) newRequest()
         if (stack.lastOrNull() != Screen.RequestEditor) go(Screen.RequestEditor)
