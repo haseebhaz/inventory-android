@@ -11,7 +11,9 @@ plugins {
 val majorMinor = rootProject.file("version.txt").readText().trim().ifEmpty { "1.0" }
 val buildFile = rootProject.file("build_number.txt")
 var buildNo = buildFile.takeIf { it.exists() }?.readText()?.trim()?.toIntOrNull() ?: 0
-if (gradle.startParameter.taskNames.any { it.contains("assemble", true) || it.contains("bundle", true) }) {
+val ciRun = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()   // GitHub build: use the run number
+if (ciRun != null) buildNo = ciRun
+else if (gradle.startParameter.taskNames.any { it.contains("assemble", true) || it.contains("bundle", true) }) {
     buildNo += 1
     buildFile.writeText(buildNo.toString())
 }
